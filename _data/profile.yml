@@ -3,7 +3,6 @@ secondary_name: "(蕾米莉亚·斯卡雷特)"
 navbar_name: "Remilia Scarlet"
 
 positions:
-- logo: /assets/images/badges/sdm_crest.png  # 可选：红魔馆徽章，不需要可直接删掉这一行
   name: Mistress of the Scarlet Devil Mansion
 - name: Principal Investigator, Fate Manipulation & Danmaku Aesthetics
 
@@ -31,7 +30,7 @@ portrait_caption: >-
 
 education:
 - name: Voile, the Magic Library (Scarlet Devil Mansion)
-  logo: /assets/images/badges/sdm_crest.png
+  : /assets/images/badges/sdm_crest.png
   position: >- 
     Independent Research & Aristocratic Studies<br/>
     Advisor: Patchouli Knowledge (Informal)
@@ -39,7 +38,6 @@ education:
 
 experience:
 - name: Scarlet Devil Mansion
-  logo: /assets/images/badges/sdm_crest.png
   position: Mistress & Chief Executive
   date: Present
 - name: The Scarlet Mist Incident (EoSD)
