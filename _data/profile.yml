@@ -10,9 +10,7 @@ portrait_url: /assets/images/photos/remilia.jpg
 portrait_caption: "Bin-Wei Tang’s illustrated avatar"
 short_bio_text_justify: false
 short_bio: >-
-  <p>I am a Ph.D. student in the School of Mechanics and Engineering Science at Ningbo University. I study how waves form and evolve on the surface of a thin liquid film driven by shear.</p>
-  <p>My current work focuses on films with pinned contact lines. I use linear stability analysis and numerical simulations to investigate how the width of a film affects the onset of instability and the number of wave crests across the film.</p>
-  <p>I have also studied how surface geometry and wettability affect droplet removal during condensation.</p>
+  <p>I am a Ph.D. student at Ningbo University.</p>
 education:
   - name: Ningbo University
     dept: School of Mechanics and Engineering Science
