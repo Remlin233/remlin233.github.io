@@ -1,49 +1,17 @@
-primary_name: "Remilia Scarlet"
-secondary_name: "(蕾米莉亚·斯卡雷特)"
-navbar_name: "Remilia Scarlet"
-
+primary_name: "雷姆琳"
+secondary_name: "Remlin233"
+navbar_name: "雷姆琳"
 positions:
-- name: Mistress of the Scarlet Devil Mansion
-- name: Principal Investigator, Fate Manipulation & Danmaku Aesthetics
-
-email: "remilia@sdm.gensokyo.jp"
-github: remilia-scarlet
-
+  - name: "宁波大学 · 博士研究生"
+  - name: "流体力学"
+github: Remlin233
+portrait_url: /assets/images/photos/remilia.jpg
+portrait_caption: "雷姆琳的个人头像"
 short_bio_text_justify: false
 short_bio: >-
-  <p>
-    I am the 500-year-old Mistress of the <strong>Scarlet Devil Mansion</strong>, located on the shores of Misty Lake in Gensokyo. 
-    My research focuses on <strong>Fate Manipulation</strong>, large-scale atmospheric engineering (specifically crimson mist dispersion), 
-    and high-velocity spear-based danmaku systems (<em>Spear the Gungnir</em>).
-  </p>
-  <p>
-    Outside of academic pursuits and incident planning, I enjoy afternoon black tea prepared by Sakuya Izayoi, 
-    reading occult manuscripts from Patchouli Knowledge's library, and occasional duels with the Hakurei Shrine Maiden.
-  </p>
-
-portrait_url: /assets/images/photos/remilia.jpg
-portrait_caption: >-
-  Enjoying afternoon tea on the terrace of the Scarlet Devil Mansion (strictly after sunset).
-
+  <p>我是雷姆琳，目前在宁波大学攻读博士学位，研究方向为<strong>剪切驱动液膜的表面波与稳定性</strong>。</p>
+  <p>当气流沿液膜表面施加剪切力时，液面上的微小扰动会逐渐衰减，还是会发展成波？我的研究关注有限宽度的液膜，尤其是两侧接触线固定时，膜宽如何影响波的增长以及波峰沿展向的分布。</p>
 education:
-- name: Voile, the Magic Library (Scarlet Devil Mansion)
-  position: >- 
-    Independent Research & Aristocratic Studies<br/>
-    Advisor: Patchouli Knowledge (Informal)
-  date: 1500s - Present
-
-experience:
-- name: Scarlet Devil Mansion
-  position: Mistress & Chief Executive
-  date: Present
-- name: The Scarlet Mist Incident (EoSD)
-  position: Project Lead & Principal Architect
-  date: Aug. 2002
-
-awards:
-- name: "Best Stage 6 Boss Theme — Septette for the Dead Princess (亡き王女の為のセプテット)"
-  date: 2002
-- name: "Gensokyo Spell Card Rules — Pioneer & First Major Incident Evaluator"
-  date: 2002
-- name: "Eternal Charisma Award (Self-Awarded, Scarlet Devil Mansion)"
-  date: 2026
+  - name: 宁波大学
+    position: 博士研究生 · 流体力学
+    date: 在读
