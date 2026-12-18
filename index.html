@@ -8,7 +8,7 @@ body_attr: 'data-home="academic"'
 body[data-home] {
     --scarlet: #ffafb9;
     color-scheme: dark;
-    background: #15141c !important;
+    background: radial-gradient(ellipse at 15% 0%, #211f2c, transparent 58%), #15141c !important;
     color: #fff9fc;
     font-family: "Lato", "Segoe UI", sans-serif;
 }
@@ -31,7 +31,7 @@ body[data-home] {
     background: linear-gradient(125deg,rgba(61,55,74,.52),rgba(36,32,46,.58)) !important;
     border: 0;
     border-radius: 20px !important;
-    box-shadow: inset 0 0 0 1px #ffffff20;
+    box-shadow: inset 0 0 0 1px #ffffff15, inset 0 1px 0 #ffffff10, inset 0 0 0 100vmax #ffffff00, 0 5px 20px #06050d26;
     -webkit-backdrop-filter: blur(26px) saturate(125%);
     backdrop-filter: blur(26px) saturate(125%);
     padding: clamp(22px, 3vw, 34px);
@@ -45,11 +45,12 @@ body[data-home] {
     }
 }
 #top .identity { padding:24px 16px 18px; line-height:1.45; }
-#top .avatar { width:min(154px,85%); aspect-ratio:1; object-fit:cover; object-position: 13% center;
-    border-radius:50%; margin:0 auto 18px; box-shadow:0 0 0 3px #ffffff24; }
+#top .avatar { display:block; width:min(154px,85%); aspect-ratio:1; overflow:hidden; cursor:zoom-in;
+    border-radius:50%; margin:0 auto 18px; box-shadow:0 0 0 2px #ffffff24; }
+#top .avatar img { width:100%; height:100%; object-fit:cover; object-position:13% center; }
 #top h1, #top h2, #top h3 { font-weight:700; }
-#top h1 { font-size:1.55rem; margin:0 0 7px; }
-#top h2 { font-size:1.125rem; line-height:1.3; margin-bottom:.875rem; }
+#top h1 { font-size:1.55rem; letter-spacing:-.022em; margin:0 0 7px; }
+#top h2 { font-size:1.125rem; letter-spacing:-.01em; line-height:1.3; margin-bottom:.875rem; }
 #top .about-title { font-size:clamp(1.5rem, 1.25rem + .75vw, 1.75rem); letter-spacing:-.015em; margin-bottom:1.25rem; }
 #top h3 { font-size:1rem; line-height:1.6; margin:0 0 .3rem; }
 #top p { line-height:1.85; color:#e3dfe9; }
@@ -59,8 +60,8 @@ body[data-home] {
 #top .tagline { color:var(--scarlet); font-weight:500; font-size:.9rem; }
 #top .bio-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 #top .profile-link { display:flex; justify-content:center; gap:2px; margin-top:4px; }
-#top .profile-link a { display:grid; place-items:center; width:40px; height:40px; font-size:1.3rem; border-radius:10px; }
-#top .profile-link a:hover, #top .profile-link a:focus-visible { background:#ffffff12; color:white; text-decoration:none; }
+#top .profile-link a { display:grid; place-items:center; width:44px; height:44px; border-radius:10px; }
+[data-home] #top .profile-link a:is(:hover,:focus-visible) { background:#ffffff12; color:white; text-decoration:none; }
 @media(max-width:767px) {
     #top .avatar { width:124px; }
     #top .card { margin-bottom:16px; }
@@ -68,11 +69,11 @@ body[data-home] {
 @media(prefers-reduced-transparency:reduce) {
     #top .card { background:#272431 !important; }
 }
-#top .identity .small { font-size:.91rem; }
+#top .identity .small { font-size:.925rem; color:#d6d1df; }
 #top .school { display:flex; align-items:flex-start; gap:10px; }
 #top .nbu { flex:none; width:26px; height:26px; }
 #top .school-info { flex:1; min-width:0; }
-#top .school-info h3, #top .publication h3 { font-size:1rem; line-height:1.45; }
+#top .school-info h3, #top .publication h3 { font-size:1.025rem; line-height:1.45; text-wrap:pretty; }
 #top .school-info h3 { margin-bottom:2px; }
 #top .school-name { color:#e3dfe9; margin-bottom:3px; }
 #top .school-info em { white-space:nowrap; margin-left:auto; }
@@ -80,9 +81,9 @@ body[data-home] {
 #top .publication p { line-height:1.6; margin: .3rem 0; }
 #top .publication strong { color:white; }
 #top .publication .venue { color:#c9c4d3; }
-#top .publication .doi { color:#e6a6b1; font-size:.86rem; overflow-wrap:anywhere; }
-#top .publication h3 a { color:#fff9fc; }
-#top .publication h3 a:hover { color:var(--scarlet); }
+#top .publication .doi { color:var(--scarlet); font-size:.86rem; overflow-wrap:anywhere; }
+[data-home] #top .publication h3 a { color:#fff9fc; }
+[data-home] #top .publication h3 a:is(:hover,:focus-visible) { color:var(--scarlet); }
 #top .text-profile-bio p { font-size:1rem; line-height:1.65; }
 #top .text-profile-bio p:last-child { margin-bottom:0; }
 @media(max-width:480px) {
@@ -97,20 +98,45 @@ body[data-home] {
 @media(max-width:991.98px) {
     #top .academic-pair { grid-template-columns:1fr; gap:1.5rem; }
 }
+#top .bio-meta, #top time { font-variant-numeric:tabular-nums; }
+#top .profile-link svg { width:21px; height:21px; fill:currentColor; }
+#top a { text-underline-offset:.2em; }
+#top a:focus-visible, #portrait button:focus-visible { outline:2px solid var(--scarlet); outline-offset:3px; }
+#top .profile-link { position:relative; }
+#copy-status:not(:empty) { position:absolute; bottom:100%; background:#393446; color:white; padding:5px 12px; font-size:.875rem; border-radius:9px; box-shadow:0 4px 14px #0004; }
+#portrait { padding:0; border:0; border-radius:18px; background:#15141c; max-width:94vw; max-height:90vh; }
+#portrait::backdrop { background:#090711cf; }
+#portrait img { display:block; max-width:94vw; max-height:90vh; }
+#portrait button { position:absolute; top:12px; right:12px; border:0; color:white; background:#15141cdb; border-radius:50%; width:40px; height:40px; font-size:24px; line-height:1; }
+@media (hover:hover) and (pointer:fine) {
+    #top .card:hover { box-shadow:inset 0 0 0 1px #ffffff24,inset 0 1px 0 #ffffff14,inset 0 0 0 100vmax #ffffff03,0 8px 26px #06050d30; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    html { scroll-behavior:smooth; }
+    #top { animation:profile-in .2s ease-out; }
+    #top .card { transition:box-shadow .2s ease; }
+    #top a { transition:background-color .16s ease,color .16s ease; }
+    #top .avatar img { transition:transform .22s ease; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    #top .avatar:hover img { transform:scale(1.03); }
+}
+@keyframes profile-in { from { opacity:0; } to { opacity:1; } }
 </style>
 {% assign profile = site.data.profile %}
 <div class="row" id="top" lang="en">
     <aside class="col-lg-3 col-md-4">
         <div class="sticky-top" style="top:80px;z-index:1">
             <div class="card identity text-center">
-                <img class="avatar" src="{{ profile.portrait_url | relative_url }}" alt="{{ profile.portrait_caption }}">
+                <a class="avatar" href="{{ profile.portrait_url | relative_url }}" aria-label="View full portrait"><img src="{{ profile.portrait_url | relative_url }}" alt="{{ profile.portrait_caption }}"></a>
                 <h1>{{ profile.primary_name }}</h1>
 
                 {% for item in profile.positions %}<div class="small">{{ item.name }}</div>{% endfor %}
                 <div class="profile-link">
-                    <a href="mailto:{{ profile.email }}" aria-label="Email Bin-Wei Tang" title="{{ profile.email }}"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-                    <a href="https://github.com/{{ profile.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                    <a href="https://scholar.google.com/citations?user={{ profile.gscholar }}&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+                    <a href="mailto:{{ profile.email }}" id="email-link" aria-label="Email Bin-Wei Tang" title="{{ profile.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16q3 0 3 3v10q0 3-3 3H4q-3 0-3-3V7q0-3 3-3zm0 2 8 6 8-6v2.4l-8 6-8-6z"/></svg></a>
+                    <a href="https://github.com/{{ profile.github }}" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.11.78-.25.78-.55v-2.14c-3.19.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+                    <a href="https://scholar.google.com/citations?user={{ profile.gscholar }}&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 10 12 1l12 9-4.6 3.6a8 8 0 0 0-14.8 0Z"/><circle cx="12" cy="16.5" r="6.5"/></svg></a>
+                    <span id="copy-status" role="status"></span>
                 </div>
             </div>
         </div>
@@ -162,3 +188,40 @@ body[data-home] {
         <div class="text-right small"><a href="#">Back to top ↑</a></div>
     </div>
 </div>
+<dialog id="portrait" aria-label="Full portrait">
+    <form method="dialog"><button type="submit" aria-label="Close portrait" autofocus>×</button></form>
+    <img loading="lazy" src="{{ profile.portrait_url | relative_url }}" alt="{{ profile.portrait_caption }}">
+</dialog>
+<script>
+(() => {
+    const portrait = document.getElementById('portrait');
+    const modified = e => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
+    document.querySelector('#top .avatar').addEventListener('click', e => {
+        if (!portrait.showModal || modified(e)) return;
+        e.preventDefault();
+        portrait.showModal();
+    });
+    portrait.addEventListener('click', e => {
+        if (e.target === portrait) portrait.close();
+    });
+    const email = document.getElementById('email-link');
+    const status = document.getElementById('copy-status');
+    if (!navigator.clipboard?.writeText) return;
+    const address = email.getAttribute('href').slice(7);
+    email.title = 'Copy email: ' + address;
+    email.setAttribute('aria-label',email.title);
+    let timer;
+    email.addEventListener('click', async e => {
+        if (modified(e)) return;
+        e.preventDefault();
+        try {
+            await navigator.clipboard.writeText(address);
+            status.textContent = 'Email copied';
+            clearTimeout(timer);
+            timer = setTimeout(() => { status.textContent = ''; }, 1800);
+        } catch {
+            window.prompt('Copy email address', address);
+        }
+    });
+})();
+</script>
