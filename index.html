@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 个人主页
-navbar_title: 首页
+title: Academic Profile
+navbar_title: Home
 body_attr: 'data-home="academic"'
 ---
 <style>
@@ -10,8 +10,7 @@ body[data-home] {
     color-scheme: dark;
     background: #15141c !important;
     color: #fff9fc;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-                 "Microsoft YaHei", system-ui, sans-serif;
+    font-family: "Lato", "Segoe UI", sans-serif;
 }
 [data-home] .navbar, [data-home] .footer {
     background: rgba(18,15,27,.82) !important;
@@ -67,66 +66,91 @@ body[data-home] {
 @media(prefers-reduced-transparency:reduce) {
     #top .card { background:#272431 !important; }
 }
+#top .contact { margin-top: .65rem; font-size: .94rem; overflow-wrap: anywhere; }
+#top .handle { letter-spacing: .16em; padding-left:.16em; margin-top:.3rem; }
+#top .identity .small { font-size:.91rem; }
+#top .school { display:flex; align-items:center; gap:1rem; }
+#top .nbu { flex:none; padding:4px; background:#fff; border-radius:50%; }
+#top .school-info { flex:1; min-width:0; }
+#top .school-info h3, #top .publication h3 { font-size:1.1rem; line-height:1.42; }
+#top .school-info .bio-meta { color:#e3dfe9; gap:4px 14px; }
+#top .publication p { line-height:1.6; margin: .3rem 0; }
+#top .publication strong { color:white; }
+#top .publication .venue { color:#c9c4d3; }
+#top .publication .doi { color:#e6a6b1; font-size:.86rem; overflow-wrap:anywhere; }
+#top .publication h3 a { color:#fff9fc; }
+#top .publication h3 a:hover { color:var(--scarlet); }
+#top .text-profile-bio p { line-height:1.7; }
+#top .text-profile-bio p:last-child { margin-bottom:0; }
+@media(max-width:480px) {
+    #top .nbu { width:42px; height:42px; }
+    #top .school { align-items:flex-start; gap:12px; }
+}
 </style>
 {% assign profile = site.data.profile %}
-<div class="row" id="top" lang="zh-CN">
+<div class="row" id="top" lang="en">
     <aside class="col-lg-3 col-md-4">
         <div class="sticky-top" style="top:80px;z-index:1">
             <div class="card identity text-center">
                 <img class="avatar" src="{{ profile.portrait_url | relative_url }}" alt="{{ profile.portrait_caption }}">
                 <h1>{{ profile.primary_name }}</h1>
-                <div class="handle">{{ profile.secondary_name }}</div>
+                <div class="handle" lang="zh-CN">{{ profile.secondary_name }}</div>
                 {% for item in profile.positions %}<div class="small">{{ item.name }}</div>{% endfor %}
+                <a class="contact" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
                 <div class="profile-link">
                     <a href="https://github.com/{{ profile.github }}"><i class="fab fa-github mr-1" aria-hidden="true"></i> GitHub</a>
-                    <a href="https://scholar.google.com/citations?user=u_c85QEAAAAJ&amp;hl=zh-CN"><i class="fas fa-graduation-cap mr-1" aria-hidden="true"></i> 谷歌学术</a>
+                    <a href="https://scholar.google.com/citations?user={{ profile.gscholar }}&amp;hl=en"><i class="fas fa-graduation-cap mr-1" aria-hidden="true"></i> Google Scholar</a>
                 </div>
             </div>
         </div>
     </aside>
     <div class="col-lg-9 col-md-8">
         <section class="card">
-            <h2>个人简介</h2>
+            <h2>About Me</h2>
             <div class="text-profile-bio">{{ profile.short_bio }}</div>
         </section>
         <section class="card">
-            <div class="row">
-                <div class="col-lg-6">
-                    <h2>教育经历</h2>
-                    {% for item in profile.education %}
-                    <div class="bio-meta"><strong>{{ item.name }}</strong><span class="tagline">{{ item.date }}</span></div>
-                    <p class="small mt-1">{{ item.position }}</p>
-                    {% endfor %}
+            <h2>Education</h2>
+            {% for item in profile.education %}
+            <div class="school">
+                {% include nbu-seal.html %}
+                <div class="school-info">
+                    <h3>{{ item.name }}</h3>
+                    <div class="bio-meta"><span>{{ item.position }}</span><em>{{ item.date }}</em></div>
                 </div>
-                <div class="col-lg-6 mt-4 mt-lg-0">
-                    <h2>研究兴趣</h2>
-                    <p class="bio-meta">薄液膜流动与表面波<br>流体动力稳定性<br>三维扰动与非线性演化</p>
-                </div>
+            </div>
+            {% endfor %}
+        </section>
+        <section class="card">
+            <h2>Publications</h2>
+            <article class="entry publication">
+                <h3><a href="https://doi.org/10.1016/j.ijheatmasstransfer.2025.127055">Efficient condensation on spiked surfaces with superhydrophobic and superhydrophilic coatings</a></h3>
+                <p>Kai-Xin Hu, Yin-Jiang Chen, Dan Wu, <strong>Bin-Wei Tang</strong>, Yue-Qun Tao, and Qi-Sheng Chen</p>
+                <p class="venue"><em>International Journal of Heat and Mass Transfer</em> 246, 127055 (2025).</p>
+                <a class="doi" href="https://doi.org/10.1016/j.ijheatmasstransfer.2025.127055">DOI: 10.1016/j.ijheatmasstransfer.2025.127055</a>
+            </article>
+            <article class="entry publication">
+                <h3><a href="https://doi.org/10.1117/12.3059682">A method for achieving efficient condensation on spike surfaces</a></h3>
+                <p>Yinjiang Chen, <strong>Binwei Tang</strong>, and Kaixin Hu</p>
+                <p class="venue"><em>Fifth International Conference on Mechanical Engineering and Materials (ICMEM 2024)</em>, Proceedings of SPIE (2025).</p>
+                <a class="doi" href="https://doi.org/10.1117/12.3059682">DOI: 10.1117/12.3059682</a>
+            </article>
+        </section>
+        <section class="card">
+            <h2>Research Skills</h2>
+            <div class="entry">
+                <h3>Linear stability analysis</h3>
+                <p>I solve eigenvalue problems in MATLAB using Chebyshev collocation. I use the resulting growth rates and eigenfunctions to trace neutral stability curves and identify the most unstable modes.</p>
+            </div>
+            <div class="entry">
+                <h3>Numerical simulation</h3>
+                <p>I combine fourth-order finite differences in the streamwise direction with a Fourier sine expansion in the spanwise direction to track the nonlinear evolution of thin films.</p>
             </div>
         </section>
         <section class="card">
-            <h2>在研课题</h2>
-            <div class="entry">
-                <h3>剪切驱动液膜的三维稳定性</h3>
-                <p>在低雷诺数条件下，我通过线性稳定性分析计算不同波数下扰动的增长率，绘制中性曲线，考察膜宽、重力和表面张力对失稳临界条件的影响。</p>
-            </div>
-            <div class="entry">
-                <h3>有限宽度下的展向波形</h3>
-                <p>随着液膜变宽，增长最快的扰动会在展向上形成一个波峰，还是多个波峰？我将线性分析得到的特征模态与非线性时间演化中的液面形状进行比较，追踪波形从初始扰动到有限振幅的变化。</p>
-            </div>
+            <h2>Beyond Research</h2>
+            <p>I enjoy brewing pour-over coffee, especially light roasts with floral notes. I like to keep the pour sequence fixed and see how a small change in grind size affects the cup. I also enjoy building mechanical keyboards and playing Overwatch.</p>
         </section>
-        <section class="card">
-            <h2>数值方法</h2>
-            <div class="entry">
-                <h3>特征值分析</h3>
-                <p>采用切比雪夫谱配置法离散展向坐标，在 MATLAB 中求解特征值问题，提取增长率和相应的特征函数。</p>
-            </div>
-            <div class="entry">
-                <h3>非线性时间演化</h3>
-                <p>沿流向采用四阶有限差分，沿展向采用正弦级数展开，计算周期性流向边界和固定接触线条件下的液膜演化。</p>
-            </div>
-        </section>
-        <div class="text-right small"><a href="#">回到顶部 ↑</a></div>
+        <div class="text-right small"><a href="#">Back to top ↑</a></div>
     </div>
 </div>
-<script>document.documentElement.lang = 'zh-CN';</script>
