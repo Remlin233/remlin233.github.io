@@ -1,39 +1,135 @@
----
-layout: default
-title : Homepage
-navbar_title: Home
----
-
-<div class="row">
-    <div class="col-lg-3 col-md-4">
-        {% include widgets/profile_card_mini.html %}
-    </div>
-    <div class="col-lg-9 col-md-8">
-
-        {% include widgets/profile_card_bio_only.html %}
-
-        <!-- Debugging widgets -->
-        {% include widgets/debug_repo_name.html %}
-        {% include widgets/debug_url.html %}
-
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-        {% endif %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
-        {% endif %}
-    </div>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b15">
+<title>蕾米莉亚·斯卡蕾特  |  红魔馆</title>
+<meta name="description" content="雾之湖畔，红魔馆的主人蕾米莉亚·斯卡蕾特邀你赴一场月下茶会。翻阅馆主手记与符卡收藏。">
+<link rel="preload" href="./assets/images/photos/remilia.jpg" as="image">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff3e8;--rose:#ff9ba7;--line:#ebbcaa38;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+body{margin:0;background:#100b15;color:var(--ink);font:16px/1.85 var(--serif)}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--rose)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:5px}
+.wrap{width:min(86%,1240px);margin:auto}
+header,nav,.brand,footer,.actions,.heading{display:flex;align-items:center}
+header,footer,.heading{justify-content:space-between}
+header{height:78px;position:relative;z-index:1;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:bold;letter-spacing:.2em;gap:12px}
+.brand svg{width:52px;color:#f37688}
+nav{gap:clamp(20px,4vw,65px);font-size:15px;letter-spacing:.1em}
+.hero{position:relative;isolation:isolate;background:#100b15}
+.art{position:absolute;inset:0 0 0 auto;width:68%;z-index:-2}
+.art img{width:100%;height:100%;object-fit:cover;object-position:45% 44%}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100b15 32%,#100b15ce 40%,transparent 57%),linear-gradient(#100b15ed,transparent 22%,transparent 70%,#100b15)}
+.intro{min-height:clamp(520px,43vw,740px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:54px 0 76px}
+.kicker{display:flex;align-items:center;gap:14px;color:var(--rose);font-size:14px;letter-spacing:.3em}
+.kicker:before{content:"";width:44px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(52px,5.45vw,94px);font-weight:500;line-height:1.3;letter-spacing:.09em;margin-top:14px}
+.roman{font:italic clamp(23px,2.3vw,40px) Georgia,serif;color:#f2c9c7;letter-spacing:.06em}
+.invite{margin:28px 0;color:#e4d7db;line-height:2.05;letter-spacing:.05em}
+.actions{gap:28px;font-size:15px}
+.primary{background:#98243e;padding:10px 22px;border:1px solid #ed859688;border-radius:3px;letter-spacing:.12em}
+.primary:hover{background:#b03150;color:white}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0}
+button:hover{color:var(--rose)}
+section{padding:50px 0}
+.heading{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+h2{font-size:29px;letter-spacing:.12em;font-weight:500}
+h2:before{content:"✦";color:var(--rose);font-size:19px;margin-right:16px}
+small,footer{font:13px/1.8 system-ui,sans-serif;color:#c3aeb9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+h3{font-size:21px;letter-spacing:.06em;font-weight:500;margin:10px 0}
+article p,details p{color:#d7c9d2;font-size:16px}
+.num{font:italic 19px Georgia;color:var(--rose)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right;color:var(--rose)}
+details[open] summary:after{content:"−"}
+details p{padding:0 0 22px;max-width:44em}
+footer{padding:32px 0;border-top:1px solid var(--line);gap:18px;flex-wrap:wrap}
+footer a{margin-right:18px}
+dialog{background:#100b15;border:1px solid var(--line);padding:0;max-width:94vw}
+dialog::backdrop{background:#08040bef}
+dialog img{display:block;max-width:93vw;max-height:85vh}
+dialog button{position:absolute;right:10px;top:10px;background:#100b15dc;padding:5px 14px}
+@media(max-width:950px){
+.art{width:64%}
+.hero:before{background:linear-gradient(90deg,#100b15 36%,transparent 57%),linear-gradient(#100b15,transparent 28%,transparent 60%,#100b15)}
+.invite{font-size:14px}
+}
+@media(max-width:760px){
+.wrap{width:89%}
+header{height:62px}
+.brand{font-size:17px;gap:5px}
+.brand svg{width:34px}
+nav{gap:14px;font-size:14px;letter-spacing:0}
+.art{top:52px;width:100%;height:81vw}
+.hero:before{background:linear-gradient(#100b15 52px,transparent calc(52px + 16vw),transparent calc(52px + 45vw),#100b15 calc(52px + 81vw))}
+.intro{min-height:0;padding:58vw 0 18px;text-shadow:0 2px 8px #100b15}
+h1{font-size:clamp(40px,12vw,65px);margin-top:6px}
+.invite{margin:20px 0}
+section{padding:34px 0}
+.grid{grid-template-columns:1fr;gap:24px}
+h2{font-size:23px}
+h2:before{margin-right:8px}
+.actions{gap:20px}
+.primary{padding:9px 16px}
+}
+@media(max-width:380px){.brand svg,.heading small{display:none}nav{gap:10px}}
+</style>
+</head>
+<body>
+<div class="hero" id="top">
+<div class="art"><img src="./assets/images/photos/remilia.jpg" alt="红月下，蕾米莉亚展开蝠翼，白裙与红缎带在夜风中扬起" fetchpriority="high"></div>
+<header class="wrap">
+<a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 80 44" fill="currentColor"><path d="M40 39Q31 22 21 31Q20 18 9 22Q11 12 0 5Q19 3 34 16L35 8L40 13L45 8L46 16Q61 3 80 5Q69 12 71 22Q60 18 59 31Q49 22 40 39"/><path fill="#100b15" d="M40 16L44 22L40 30L36 22Z"/></svg>红魔馆</a>
+<nav aria-label="主导航"><a href="#notes">馆主手记</a><a href="#spells">符卡录</a><a href="./blog.html">日志</a></nav>
+</header>
+<main class="intro wrap">
+<div class="kicker">永远鲜红的幼月</div>
+<h1>蕾米莉亚</h1>
+<div class="roman" lang="en">Remilia Scarlet</div>
+<p class="invite">我是蕾米莉亚·斯卡蕾特，红魔馆的主人。<br>既然穿过了雾之湖，就留下来喝杯红茶吧。<br>咲夜，给客人也添一只茶杯。</p>
+<div class="actions"><a class="primary" href="#notes">翻开手记　↓</a><a href="./assets/images/photos/remilia.jpg" id="view">查看大图　↗</a></div>
+</main>
 </div>
+<div class="wrap">
+<section id="notes">
+<div class="heading"><h2>馆主手记</h2><small>幻想乡　·　雾之湖畔</small></div>
+<div class="grid">
+<article><span class="num">01</span><h3>五百岁的烦恼</h3><p>我活了五百多年，至今还是讨厌阳光。撑着洋伞出门倒也优雅，可一手提着裙摆，一手拿着伞，谁来接住飞来的阴阳玉呢？</p></article>
+<article><span class="num">02</span><h3>那一场红雾</h3><p>那年夏天，我让红雾遮住了太阳。好不容易能在白天散步，博丽的巫女和黑白魔法使就找上了门。如今去神社喝茶，灵梦偶尔还会提起这件事。</p></article>
+<article><span class="num">03</span><h3>关于命运</h3><p>听说你想见识我操纵命运的能力？出门前，你可曾想过今晚会坐在这里，等一位吸血鬼替你挑选茶点？来，尝尝这块草莓蛋糕。</p></article>
+</div>
+</section>
+<section id="spells">
+<div class="heading"><h2>符卡录</h2><small>点开符卡，读我的批注</small></div>
+<details open><summary>神枪「冈格尼尔之枪」</summary><p lang="ja">神槍「スピア・ザ・グングニル」</p><p>看清楚了。等你听到枪尖划破空气的声音，再想躲开可就迟了。</p></details>
+<details><summary>红符「红色不夜城」</summary><p lang="ja">紅符「不夜城レッド」</p><p>站在钟楼上看，整座馆的窗子都染上了红光。帕琪说，下一次请离图书馆远一点。</p></details>
+<details><summary>「红色幻想乡」</summary><p lang="ja">「紅色の幻想郷」</p><p>今晚的最后一张。抬头看吧，连月亮都染上了我的颜色。</p></details>
+</section>
+<section id="music"><div class="heading"><h2>今夜的曲目</h2><small>《东方红魔乡》</small></div>
+<p lang="ja">亡き王女の為のセプテット</p><p>献给已逝公主的七重奏　·　ZUN</p></section>
+<footer><div>东方 Project 非官方同人主页　·　原作 ZUN／上海爱丽丝幻乐团<br>手记、邀请与符卡批注均为同人创作</div>
+<div><a href="./publications.html">论文</a><a href="./showcase.html">作品展</a><a href="https://github.com/Remlin233/remlin233.github.io">源码</a><a href="#top">回到顶部 ↑</a></div></footer>
+</div>
+<dialog aria-label="红月下的蕾米莉亚"><form method="dialog"><button autofocus>关闭 ×</button></form><img loading="lazy" src="./assets/images/photos/remilia.jpg" alt="蕾米莉亚与红月的完整插画"></dialog>
+<script>
+const viewer = document.querySelector('dialog');
+document.getElementById('view').addEventListener('click', event => {
+  if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  viewer.showModal();
+});
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
+</script>
+</body>
+</html>
