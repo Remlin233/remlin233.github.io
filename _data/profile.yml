@@ -2,8 +2,8 @@ primary_name: "Bin-Wei Tang"
 secondary_name: "汤斌威"
 navbar_name: "Bin-Wei Tang"
 positions:
-  - name: "PhD Student in Fluid Mechanics"
-  - name: "Ningbo University"
+  - name: "Ph.D. Student at Ningbo University"
+  - name: "Research Area: Fluid Mechanics"
 email: "Remlin233@126.com"
 github: Remlin233
 gscholar: u_c85QEAAAAJ
@@ -11,10 +11,12 @@ portrait_url: /assets/images/photos/remilia.jpg
 portrait_caption: "Bin-Wei Tang’s illustrated avatar"
 short_bio_text_justify: false
 short_bio: >-
-  <p>I am a PhD student in fluid mechanics at Ningbo University. I study how waves form and evolve on the surface of a thin liquid film driven by shear.</p>
+  <p>I am a Ph.D. student in the School of Mechanics and Engineering Science at Ningbo University. I study how waves form and evolve on the surface of a thin liquid film driven by shear.</p>
   <p>My current work focuses on films with pinned contact lines. I use linear stability analysis and numerical simulations to investigate how the width of a film affects the onset of instability and the number of wave crests across the film.</p>
   <p>I have also studied how surface geometry and wettability affect droplet removal during condensation.</p>
 education:
   - name: Ningbo University
-    position: PhD Student in Fluid Mechanics
-    date: "Sep 2025 – Present"
+    dept: School of Mechanics and Engineering Science
+    position: Ph.D. Student
+    logo: /assets/images/Ningbo_University_Emblem.svg
+    date: "Sep. 2025 – present"
