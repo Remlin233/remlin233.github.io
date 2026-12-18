@@ -70,7 +70,7 @@ body[data-home] {
 }
 #top .identity .small { font-size:.925rem; color:#d6d1df; }
 #top .school { display:flex; align-items:flex-start; gap:10px; }
-#top .nbu { flex:none; width:22px; height:22px; }
+#top .nbu { flex:none; width:24px; height:24px; }
 #top .school-info { flex:1; min-width:0; }
 #top .school-info h3, #top .publication h3 { font-size:1.025rem; line-height:1.45; text-wrap:pretty; }
 #top .school-info h3 { margin-bottom:2px; }
@@ -142,7 +142,7 @@ body[data-home] {
                 <h2>Education</h2>
                 {% for item in profile.education %}
                 <div class="school">
-                    <img class="nbu" width="22" height="22" src="{{ item.logo | relative_url }}" alt="">
+                    <img class="nbu" width="24" height="24" src="{{ item.logo | relative_url }}" alt="">
                     <div class="school-info">
                         <h3>{{ item.name }}</h3>
                         <div class="school-name">{{ item.dept }}</div>
