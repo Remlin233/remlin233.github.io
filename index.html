@@ -87,6 +87,15 @@ body[data-home] {
 @media(max-width:480px) {
     #top .school { gap:8px; }
 }
+#top .academic-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+#top .honors { margin:0; padding-left:1.15rem; }
+#top .honors li::marker { color:var(--scarlet); }
+#top .award { display:flex; justify-content:space-between; gap:.75rem; align-items:baseline; }
+#top .award time { font-size:.94rem; font-style:italic; color:#e3dfe9; }
+#top .award-name { color:#e3dfe9; margin-top:2px; }
+@media(max-width:991.98px) {
+    #top .academic-pair { grid-template-columns:1fr; gap:1.5rem; }
+}
 </style>
 {% assign profile = site.data.profile %}
 <div class="row" id="top" lang="en">
@@ -110,19 +119,30 @@ body[data-home] {
             <h2>About Me</h2>
             <div class="text-profile-bio">{{ profile.short_bio }}</div>
         </section>
-        <section class="card">
-            <h2>Education</h2>
-            {% for item in profile.education %}
-            <div class="school">
-                <img class="nbu" width="26" height="26" src="{{ item.logo | relative_url }}" alt="">
-                <div class="school-info">
-                    <h3>{{ item.name }}</h3>
-                    <div class="school-name">{{ item.dept }}</div>
-                    <div class="bio-meta"><span>{{ item.position }}</span><em>{{ item.date }}</em></div>
+        <div class="card academic-pair">
+            <section>
+                <h2>Education</h2>
+                {% for item in profile.education %}
+                <div class="school">
+                    <img class="nbu" width="26" height="26" src="{{ item.logo | relative_url }}" alt="">
+                    <div class="school-info">
+                        <h3>{{ item.name }}</h3>
+                        <div class="school-name">{{ item.dept }}</div>
+                        <div class="bio-meta"><span>{{ item.position }}</span><em>{{ item.date }}</em></div>
+                    </div>
                 </div>
-            </div>
-            {% endfor %}
-        </section>
+                {% endfor %}
+            </section>
+            <section>
+                <h2>Honors &amp; Awards</h2>
+                <ul class="honors">
+                    <li>
+                        <div class="award"><strong>First Prize, Zhejiang Division</strong><time datetime="2022">2022</time></div>
+                        <div class="award-name">14th Chinese Mathematics Competitions</div>
+                    </li>
+                </ul>
+            </section>
+        </div>
         <section class="card">
             <h2>Publications</h2>
             <article class="entry publication">
