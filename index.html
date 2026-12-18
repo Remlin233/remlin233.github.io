@@ -47,14 +47,15 @@ body[data-home] {
 #top .identity { padding:24px 16px 18px; line-height:1.45; }
 #top .avatar { width:min(154px,85%); aspect-ratio:1; object-fit:cover; object-position: 13% center;
     border-radius:50%; margin:0 auto 18px; box-shadow:0 0 0 3px #ffffff24; }
-#top h1, #top h2, #top h3 { font-weight:600; }
+#top h1, #top h2, #top h3 { font-weight:700; }
 #top h1 { font-size:1.55rem; margin:0 0 7px; }
-#top h2 { font-size:1.25rem; margin-bottom:1.05rem; }
+#top h2 { font-size:1.125rem; line-height:1.3; margin-bottom:.875rem; }
+#top .about-title { font-size:clamp(1.5rem, 1.25rem + .75vw, 1.75rem); letter-spacing:-.015em; margin-bottom:1.25rem; }
 #top h3 { font-size:1rem; line-height:1.6; margin:0 0 .3rem; }
 #top p { line-height:1.85; color:#e3dfe9; }
 #top p:last-child { margin-bottom:0; }
 #top .entry + .entry { border-top:1px solid #ffffff1c; margin-top:1.1rem; padding-top:1.1rem; }
-#top .entry p, #top .bio-meta { font-size:.94rem; }
+#top .entry p, #top .bio-meta { font-size:.9rem; }
 #top .tagline { color:var(--scarlet); font-weight:500; font-size:.9rem; }
 #top .bio-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 #top .profile-link { display:flex; justify-content:center; gap:2px; margin-top:4px; }
@@ -71,7 +72,7 @@ body[data-home] {
 #top .school { display:flex; align-items:flex-start; gap:10px; }
 #top .nbu { flex:none; width:26px; height:26px; }
 #top .school-info { flex:1; min-width:0; }
-#top .school-info h3, #top .publication h3 { font-size:1.1rem; line-height:1.42; }
+#top .school-info h3, #top .publication h3 { font-size:1rem; line-height:1.45; }
 #top .school-info h3 { margin-bottom:2px; }
 #top .school-name { color:#e3dfe9; margin-bottom:3px; }
 #top .school-info em { white-space:nowrap; margin-left:auto; }
@@ -82,16 +83,16 @@ body[data-home] {
 #top .publication .doi { color:#e6a6b1; font-size:.86rem; overflow-wrap:anywhere; }
 #top .publication h3 a { color:#fff9fc; }
 #top .publication h3 a:hover { color:var(--scarlet); }
-#top .text-profile-bio p { line-height:1.7; }
+#top .text-profile-bio p { font-size:1rem; line-height:1.65; }
 #top .text-profile-bio p:last-child { margin-bottom:0; }
 @media(max-width:480px) {
     #top .school { gap:8px; }
 }
-#top .academic-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+#top .academic-pair { font-size:.9375rem; line-height:1.5; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
 #top .honors { margin:0; padding-left:1.15rem; }
 #top .honors li::marker { color:var(--scarlet); }
 #top .award { display:flex; justify-content:space-between; gap:.75rem; align-items:baseline; }
-#top .award time { font-size:.94rem; font-style:italic; color:#e3dfe9; }
+#top .award time { font-size:.9rem; font-style:italic; color:#e3dfe9; }
 #top .award-name { color:#e3dfe9; margin-top:2px; }
 @media(max-width:991.98px) {
     #top .academic-pair { grid-template-columns:1fr; gap:1.5rem; }
@@ -116,7 +117,7 @@ body[data-home] {
     </aside>
     <div class="col-lg-9 col-md-8">
         <section class="card">
-            <h2>About Me</h2>
+            <h2 class="about-title">About Me</h2>
             <div class="text-profile-bio">{{ profile.short_bio }}</div>
         </section>
         <div class="card academic-pair">
