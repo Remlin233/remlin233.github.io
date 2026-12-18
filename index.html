@@ -54,7 +54,7 @@ body[data-home] {
 #top .entry p, #top .bio-meta { font-size:.94rem; }
 #top .tagline { color:var(--scarlet); font-weight:500; font-size:.9rem; }
 #top .bio-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-#top .profile-link { border-top:1px solid #ffffff1c; padding-top:14px; margin-top:18px; }
+#top .profile-link { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; font-size:.9rem; border-top:1px solid #ffffff1c; padding-top:14px; margin-top:18px; }
 @media(max-width:767px) {
     #top .avatar { width:124px; }
     #top .card { margin-bottom:16px; }
@@ -72,7 +72,10 @@ body[data-home] {
                 <h1>{{ profile.primary_name }}</h1>
                 <div class="handle">{{ profile.secondary_name }}</div>
                 {% for item in profile.positions %}<div class="small">{{ item.name }}</div>{% endfor %}
-                <div class="profile-link"><a href="https://github.com/{{ profile.github }}"><i class="fab fa-github mr-1" aria-hidden="true"></i> GitHub</a></div>
+                <div class="profile-link">
+                    <a href="https://github.com/{{ profile.github }}"><i class="fab fa-github mr-1" aria-hidden="true"></i> GitHub</a>
+                    <a href="https://scholar.google.com/citations?user=u_c85QEAAAAJ&amp;hl=zh-CN"><i class="fas fa-graduation-cap mr-1" aria-hidden="true"></i> 谷歌学术</a>
+                </div>
             </div>
         </div>
     </aside>
