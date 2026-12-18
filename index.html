@@ -45,9 +45,8 @@ body[data-home] {
     }
 }
 #top .identity { padding:24px 16px 18px; line-height:1.45; }
-#top .avatar { display:block; width:min(154px,85%); aspect-ratio:1; overflow:hidden; cursor:zoom-in;
+#top .avatar { display:block; width:min(154px,85%); aspect-ratio:1; overflow:hidden; object-fit:cover; object-position:13% center;
     border-radius:50%; margin:0 auto 18px; box-shadow:0 0 0 2px #ffffff24; }
-#top .avatar img { width:100%; height:100%; object-fit:cover; object-position:13% center; }
 #top h1, #top h2, #top h3 { font-weight:700; }
 #top h1 { font-size:1.55rem; letter-spacing:-.022em; margin:0 0 7px; }
 #top h2 { font-size:1.125rem; letter-spacing:-.01em; line-height:1.3; margin-bottom:.875rem; }
@@ -71,7 +70,7 @@ body[data-home] {
 }
 #top .identity .small { font-size:.925rem; color:#d6d1df; }
 #top .school { display:flex; align-items:flex-start; gap:10px; }
-#top .nbu { flex:none; width:26px; height:26px; }
+#top .nbu { flex:none; width:22px; height:22px; }
 #top .school-info { flex:1; min-width:0; }
 #top .school-info h3, #top .publication h3 { font-size:1.025rem; line-height:1.45; text-wrap:pretty; }
 #top .school-info h3 { margin-bottom:2px; }
@@ -101,13 +100,9 @@ body[data-home] {
 #top .bio-meta, #top time { font-variant-numeric:tabular-nums; }
 #top .profile-link svg { width:21px; height:21px; fill:currentColor; }
 #top a { text-underline-offset:.2em; }
-#top a:focus-visible, #portrait button:focus-visible { outline:2px solid var(--scarlet); outline-offset:3px; }
+#top a:focus-visible { outline:2px solid var(--scarlet); outline-offset:3px; }
 #top .profile-link { position:relative; }
 #copy-status:not(:empty) { position:absolute; bottom:100%; background:#393446; color:white; padding:5px 12px; font-size:.875rem; border-radius:9px; box-shadow:0 4px 14px #0004; }
-#portrait { padding:0; border:0; border-radius:18px; background:#15141c; max-width:94vw; max-height:90vh; }
-#portrait::backdrop { background:#090711cf; }
-#portrait img { display:block; max-width:94vw; max-height:90vh; }
-#portrait button { position:absolute; top:12px; right:12px; border:0; color:white; background:#15141cdb; border-radius:50%; width:40px; height:40px; font-size:24px; line-height:1; }
 @media (hover:hover) and (pointer:fine) {
     #top .card:hover { box-shadow:inset 0 0 0 1px #ffffff24,inset 0 1px 0 #ffffff14,inset 0 0 0 100vmax #ffffff03,0 8px 26px #06050d30; }
 }
@@ -116,10 +111,6 @@ body[data-home] {
     #top { animation:profile-in .2s ease-out; }
     #top .card { transition:box-shadow .2s ease; }
     #top a { transition:background-color .16s ease,color .16s ease; }
-    #top .avatar img { transition:transform .22s ease; }
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-    #top .avatar:hover img { transform:scale(1.03); }
 }
 @keyframes profile-in { from { opacity:0; } to { opacity:1; } }
 </style>
@@ -128,7 +119,7 @@ body[data-home] {
     <aside class="col-lg-3 col-md-4">
         <div class="sticky-top" style="top:80px;z-index:1">
             <div class="card identity text-center">
-                <a class="avatar" href="{{ profile.portrait_url | relative_url }}" aria-label="View full portrait"><img src="{{ profile.portrait_url | relative_url }}" alt="{{ profile.portrait_caption }}"></a>
+                <img class="avatar" src="{{ profile.portrait_url | relative_url }}" alt="{{ profile.portrait_caption }}">
                 <h1>{{ profile.primary_name }}</h1>
 
                 {% for item in profile.positions %}<div class="small">{{ item.name }}</div>{% endfor %}
@@ -151,7 +142,7 @@ body[data-home] {
                 <h2>Education</h2>
                 {% for item in profile.education %}
                 <div class="school">
-                    <img class="nbu" width="26" height="26" src="{{ item.logo | relative_url }}" alt="">
+                    <img class="nbu" width="22" height="22" src="{{ item.logo | relative_url }}" alt="">
                     <div class="school-info">
                         <h3>{{ item.name }}</h3>
                         <div class="school-name">{{ item.dept }}</div>
@@ -188,22 +179,9 @@ body[data-home] {
         <div class="text-right small"><a href="#">Back to top ↑</a></div>
     </div>
 </div>
-<dialog id="portrait" aria-label="Full portrait">
-    <form method="dialog"><button type="submit" aria-label="Close portrait" autofocus>×</button></form>
-    <img loading="lazy" src="{{ profile.portrait_url | relative_url }}" alt="{{ profile.portrait_caption }}">
-</dialog>
 <script>
 (() => {
-    const portrait = document.getElementById('portrait');
     const modified = e => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
-    document.querySelector('#top .avatar').addEventListener('click', e => {
-        if (!portrait.showModal || modified(e)) return;
-        e.preventDefault();
-        portrait.showModal();
-    });
-    portrait.addEventListener('click', e => {
-        if (e.target === portrait) portrait.close();
-    });
     const email = document.getElementById('email-link');
     const status = document.getElementById('copy-status');
     if (!navigator.clipboard?.writeText) return;
